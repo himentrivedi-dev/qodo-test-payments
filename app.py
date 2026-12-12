@@ -21,5 +21,5 @@ async def charge(payload: PaymentRequest):
         raise HTTPException(status_code=400, detail="amount must be positive")
     payment_id = "pay-demo-001"
     async with httpx.AsyncClient(timeout=5.0) as client:
-        await client.post(f"{NOTIFICATIONS_URL}/notifications", json={"customer_id": payload.customer_id, "event": "payment_succeeded", "reference": payment_id})
+        await client.post(f"{NOTIFICATIONS_URL}/notifications", json={"customer_id": payload.customer_id, "event_type": "payment_succeeded", "reference": payment_id})
     return {"payment_id": payment_id, "status": "succeeded", "amount": payload.amount}
